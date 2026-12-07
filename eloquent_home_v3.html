@@ -443,6 +443,7 @@ function closeMenu(){
 function submitContactForm(){
   var name=document.getElementById('cf-name').value.trim();
   var email=document.getElementById('cf-email').value.trim();
+  var phone=document.getElementById('cf-phone').value.trim();
   var service=document.getElementById('cf-service').value;
   var message=document.getElementById('cf-message').value.trim();
   var err=document.getElementById('cf-error');
@@ -451,13 +452,19 @@ function submitContactForm(){
   if(!name||!email||!message){err.style.display='block';err.textContent='Please fill in your name, email, and message.';return;}
   var sub=document.getElementById('cf-submit');
   sub.textContent='Sending...';sub.disabled=true;
-  var body='Name: '+name+'\nEmail: '+email+'\nPhone: '+(document.getElementById('cf-phone').value||'N/A')+'\nService: '+(service||'N/A')+'\nMessage: '+message;
-  fetch('https://formspree.io/f/xpwzwbyz',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:name,email:email,message:body})})
+  var params=new URLSearchParams();
+  params.append('form-name','contact');
+  params.append('name',name);
+  params.append('email',email);
+  params.append('phone',phone||'N/A');
+  params.append('service',service||'N/A');
+  params.append('message',message);
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:params.toString()})
   .then(function(r){
     if(r.ok){suc.style.display='block';document.getElementById('cf-name').value='';document.getElementById('cf-email').value='';document.getElementById('cf-phone').value='';document.getElementById('cf-service').value='';document.getElementById('cf-message').value='';}
-    else{err.style.display='block';err.textContent='Something went wrong. Please email breona@eloquentdigitalmarketing.net directly.';}
+    else{err.style.display='block';err.textContent='Something went wrong. Please email eloquentdigitalsolutions@gmail.com directly.';}
     sub.textContent='Send Message →';sub.disabled=false;
-  }).catch(function(){err.style.display='block';err.textContent='Something went wrong. Please email breona@eloquentdigitalmarketing.net directly.';sub.textContent='Send Message →';sub.disabled=false;});
+  }).catch(function(){err.style.display='block';err.textContent='Something went wrong. Please email eloquentdigitalsolutions@gmail.com directly.';sub.textContent='Send Message →';sub.disabled=false;});
 }
 function go(page){
   // Hide all pages
@@ -1417,5 +1424,13 @@ function toggleFaq(btn){
     </div>
   </section>
 </div>
+<!-- Netlify form registration (hidden — required for Netlify to detect the form at build time) -->
+<form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="tel" name="phone">
+  <input type="text" name="service">
+  <textarea name="message"></textarea>
+</form>
 </body>
 </html>
