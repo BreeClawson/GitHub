@@ -21,6 +21,7 @@ nav{position:fixed;top:0;left:0;right:0;height:56px;z-index:100;background:rgba(
 .logo{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--sage-dk);font-weight:700}
 .logo span{color:var(--tan-dk);font-style:italic}
 .nav-right{display:flex;align-items:center;gap:.7rem}
+.live-audit-btn{display:none}
 .book-btn{background:var(--sage-dk);color:var(--cream);padding:.42rem 1rem;border-radius:100px;font-size:.74rem;font-weight:600;text-decoration:none;font-family:'DM Sans',sans-serif;white-space:nowrap}
 .hbtn{background:none;border:none;cursor:pointer;padding:.4rem;display:flex;flex-direction:column;gap:5px}
 .nav-links{display:none}
@@ -67,6 +68,7 @@ section{padding:2.2rem 1.3rem;width:100%}
   nav{padding:0 3rem;height:64px}
   .hbtn{display:none}
   .nav-right{gap:1.8rem}
+  .live-audit-btn{display:flex}
   .nav-links{display:flex;gap:1.4rem;align-items:center}
   .nav-links a{font-size:.78rem;color:var(--sage-dk);text-decoration:none;font-weight:500;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:color .2s}
   .nav-links a:hover{color:var(--tan-dk)}
@@ -273,7 +275,7 @@ section{padding:2.2rem 1.3rem;width:100%}
     <a href="#" onclick="go('contact');return false;">Contact</a>
   </div>
   <div class="nav-right">
-    <a href="/live-systems-audit.html" class="book-btn" style="background:var(--tan);color:var(--sage-dk);margin-right:.4rem;display:flex;align-items:center;gap:.35rem"><span style="width:7px;height:7px;border-radius:50%;background:var(--sage-dk);animation:pulse 1.5s infinite;flex-shrink:0"></span>LIVE Audit</a>
+    <a href="/live-systems-audit.html" class="book-btn live-audit-btn" style="background:var(--tan);color:var(--sage-dk);margin-right:.4rem;display:flex;align-items:center;gap:.35rem"><span style="width:7px;height:7px;border-radius:50%;background:var(--sage-dk);animation:pulse 1.5s infinite;flex-shrink:0"></span>LIVE Audit</a>
     <a href="https://calendar.app.google/KDiZEKwycv1eHcot8" target="_blank" class="book-btn">Book a Call</a>
     <button class="hbtn" onclick="openMenu()">
       <span class="hbar"></span><span class="hbar"></span><span class="hbar"></span>
