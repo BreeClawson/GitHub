@@ -59,22 +59,8 @@ nav{position:sticky;top:0;z-index:100;background:var(--sage-dk);padding:.9rem 1.
 .for-list li{font-size:.86rem;color:var(--sage-dk);display:flex;align-items:flex-start;gap:.6rem;line-height:1.55}
 .for-list li::before{content:'✓';color:var(--tan-dk);font-weight:700;font-size:.8rem;margin-top:.1rem;flex-shrink:0}
 
-/* Application form */
-.form-section{padding:2.2rem 1.3rem 2.5rem;background:var(--cream)}
-.form-wrap{background:#fff;border:1px solid var(--bdr);border-radius:20px;padding:1.6rem}
-.form-group{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
-.form-group label{font-size:.78rem;font-weight:600;color:var(--sage-dk);letter-spacing:.03em}
-.form-input{padding:.75rem 1rem;border:1.5px solid var(--bdr);border-radius:10px;font-size:.88rem;font-family:'DM Sans',sans-serif;background:var(--cream);color:#1c1c1a;outline:none;transition:border-color .2s;width:100%}
-.form-input:focus{border-color:var(--sage)}
-.form-input::placeholder{color:rgba(107,101,96,.4)}
-textarea.form-input{resize:vertical;min-height:100px}
-select.form-input{cursor:pointer}
-.form-note{font-size:.75rem;color:var(--mut);line-height:1.6;margin-top:.35rem}
-.char-count{font-size:.7rem;color:var(--mut);text-align:right;margin-top:.2rem}
-#audit-success{display:none;background:var(--cream-dk);border:1px solid var(--bdr);border-radius:12px;padding:1.3rem;text-align:center;margin-top:1rem}
-#audit-success h3{font-family:'Playfair Display',serif;color:var(--sage-dk);margin-bottom:.4rem}
-#audit-success p{font-size:.83rem;color:var(--mut);line-height:1.7}
-#audit-error{display:none;background:#fff0f0;border:1px solid #f5c6c6;border-radius:10px;padding:.85rem 1rem;font-size:.82rem;color:#b94a4a;margin-top:.8rem}
+/* Register CTA */
+.form-section{padding:2.5rem 1.3rem 3rem;background:var(--cream)}
 
 /* Footer */
 footer{background:var(--sage-dk);padding:2rem 1.3rem;text-align:center}
@@ -130,7 +116,9 @@ footer a{color:var(--tan)}
 
 <!-- Flyers -->
 <div class="flyer-section">
-  <img src="/btb-flyer-portrait.jpg" alt="Behind the Business: Live Systems Teardown flyer" class="flyer-img">
+  <a href="https://www.eventbrite.com/e/behind-the-business-live-systems-teardown-tickets-2004134674762" target="_blank" rel="noopener">
+    <img src="/btb-flyer-portrait.jpg" alt="Behind the Business: Live Systems Teardown flyer" class="flyer-img" style="cursor:pointer">
+  </a>
 </div>
 
 <!-- Info strip -->
@@ -213,102 +201,13 @@ footer a{color:var(--tan)}
   </ul>
 </section>
 
-<!-- Registration Form -->
-<section class="form-section" id="apply">
-  <div class="eyebrow">Register Your Spot</div>
-  <h2 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--sage-dk);margin-bottom:.4rem;line-height:1.3">Free admission. Registration required.</h2>
-  <p style="font-size:.84rem;color:var(--mut);line-height:1.75;font-weight:300;margin-bottom:1.4rem">Fill out the form below to reserve your spot. We'll send you a confirmation with event details and any prep info before January 28.</p>
-
-  <div class="form-wrap">
-    <form id="audit-form">
-      <input type="hidden" name="bot-field">
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-        <div class="form-group">
-          <label for="contact-name">Your Name <span style="color:var(--mut);font-weight:400">*</span></label>
-          <input class="form-input" type="text" id="contact-name" name="contact-name" placeholder="First and last name" required>
-        </div>
-        <div class="form-group">
-          <label for="business-name">Business / Org Name <span style="color:var(--mut);font-weight:400">*</span></label>
-          <input class="form-input" type="text" id="business-name" name="business-name" placeholder="Your business name" required>
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-        <div class="form-group">
-          <label for="email">Email Address <span style="color:var(--mut);font-weight:400">*</span></label>
-          <input class="form-input" type="email" id="email" name="email" placeholder="you@yourbusiness.com" required>
-        </div>
-        <div class="form-group">
-          <label for="phone">Phone Number <span style="color:var(--mut);font-weight:400">(optional)</span></label>
-          <input class="form-input" type="tel" id="phone" name="phone" placeholder="(313) 555-0000">
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
-        <div class="form-group">
-          <label for="business-type">Type of Business <span style="color:var(--mut);font-weight:400">*</span></label>
-          <select class="form-input" id="business-type" name="business-type" required>
-            <option value="">Select one...</option>
-            <option>Creative / Artist</option>
-            <option>Entrepreneur / Small Business</option>
-            <option>Nonprofit / Community Org</option>
-            <option>Retail / E-commerce</option>
-            <option>Service Provider</option>
-            <option>Event / Hospitality</option>
-            <option>Health &amp; Wellness</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="years-in-business">Years in Business <span style="color:var(--mut);font-weight:400">*</span></label>
-          <select class="form-input" id="years-in-business" name="years-in-business" required>
-            <option value="">Select one...</option>
-            <option>Less than 1 year</option>
-            <option>1–2 years</option>
-            <option>3–5 years</option>
-            <option>6–10 years</option>
-            <option>10+ years</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="biggest-challenge">What's the biggest systems challenge in your business right now?</label>
-        <textarea class="form-input" id="biggest-challenge" name="biggest-challenge" rows="3" placeholder="What's taking too much of your time, costing you money, or falling through the cracks?" maxlength="500"></textarea>
-        <div class="char-count"><span id="bc-count">0</span>/500</div>
-      </div>
-
-      <div class="form-group">
-        <label for="heard-from">How did you hear about this event?</label>
-        <select class="form-input" id="heard-from" name="heard-from">
-          <option value="">Select one...</option>
-          <option>Instagram</option>
-          <option>LinkedIn</option>
-          <option>Facebook</option>
-          <option>A friend / word of mouth</option>
-          <option>The Creative Union</option>
-          <option>Eloquent Digital Solutions website</option>
-          <option>Email</option>
-          <option>Other</option>
-        </select>
-      </div>
-
-      <div class="form-note" style="background:var(--cream-dk);border-radius:10px;padding:.85rem 1rem;margin-bottom:1.1rem">
-        <strong style="color:var(--sage-dk);display:block;margin-bottom:.2rem">📍 Event Details</strong>
-        Thu, January 28 · 6PM–9PM · Chroma, 2937 E Grand Blvd, Detroit · Free Admission
-      </div>
-
-      <button type="button" onclick="submitAudit()" class="bp" id="audit-submit" style="width:100%;font-size:.9rem;padding:.9rem">Reserve My Spot — It's Free &rarr;</button>
-      <div id="audit-error"></div>
-    </form>
-
-    <div id="audit-success">
-      <div style="font-size:1.8rem;margin-bottom:.5rem">✦</div>
-      <h3>You're Registered!</h3>
-      <p>Thanks for registering for <strong>Behind the Business: Live Systems Teardown</strong>. We'll send confirmation details to your email before January 28.<br><br>See you at Chroma! · 2937 E Grand Blvd, Detroit · 6PM–9PM</p>
-    </div>
-  </div>
+<!-- Register CTA -->
+<section class="form-section" id="apply" style="text-align:center">
+  <div class="eyebrow">Reserve Your Spot</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--sage-dk);margin-bottom:.5rem;line-height:1.3">Free admission. Registration required.</h2>
+  <p style="font-size:.84rem;color:var(--mut);line-height:1.75;font-weight:300;margin-bottom:1.6rem;max-width:400px;margin-left:auto;margin-right:auto">Spots are limited. Register on Eventbrite to secure your seat for January 28.</p>
+  <a href="https://www.eventbrite.com/e/behind-the-business-live-systems-teardown-tickets-2004134674762" target="_blank" rel="noopener" class="bp" style="font-size:.95rem;padding:1rem 2rem;display:inline-flex">Register Now — It's Free &rarr;</a>
+  <p style="font-size:.74rem;color:var(--mut);margin-top:1rem;opacity:.7">Thu, Jan 28 · 6PM–9PM · Chroma, Detroit</p>
 </section>
 
 <!-- Footer -->
@@ -341,31 +240,6 @@ function updateCountdown(){
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-document.getElementById('biggest-challenge').addEventListener('input',function(){document.getElementById('bc-count').textContent=this.value.length});
-
-function submitAudit(){
-  var btn=document.getElementById('audit-submit');
-  var err=document.getElementById('audit-error');
-  var suc=document.getElementById('audit-success');
-  err.style.display='none';
-  var required=['contact-name','business-name','email','business-type','years-in-business'];
-  for(var i=0;i<required.length;i++){
-    var el=document.getElementById(required[i]);
-    if(!el.value.trim()){err.style.display='block';err.textContent='Please fill in all required fields.';el.focus();return;}
-  }
-  btn.textContent='Submitting...';btn.disabled=true;
-  var params=new URLSearchParams();
-  params.append('form-name','behind-the-business');
-  ['contact-name','business-name','email','phone','business-type','years-in-business','biggest-challenge','heard-from'].forEach(function(id){
-    var el=document.getElementById(id);
-    if(el) params.append(id,el.value);
-  });
-  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:params.toString()})
-  .then(function(r){
-    if(r.ok){document.getElementById('audit-form').style.display='none';suc.style.display='block';suc.scrollIntoView({behavior:'smooth',block:'center'});}
-    else{err.style.display='block';err.textContent='Something went wrong. Please email eloquentdigitalsolutions@gmail.com directly.';btn.textContent='Reserve My Spot — It\'s Free →';btn.disabled=false;}
-  }).catch(function(){err.style.display='block';err.textContent='Something went wrong. Please email eloquentdigitalsolutions@gmail.com directly.';btn.textContent='Reserve My Spot — It\'s Free →';btn.disabled=false;});
-}
 </script>
 </body>
 </html>
