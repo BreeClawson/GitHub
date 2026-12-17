@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live Systems Breakdown Audit — Jan 28 · Eloquent Digital Solutions</title>
+<title>Behind the Business: Live Systems Teardown — Jan 28 · Chroma, Detroit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -23,24 +23,29 @@ nav{position:sticky;top:0;z-index:100;background:var(--sage-dk);padding:.9rem 1.
 .nav-back{font-size:.78rem;color:rgba(245,240,232,.7);display:flex;align-items:center;gap:.4rem;transition:color .2s}
 .nav-back:hover{color:var(--tan)}
 
-/* Hero */
-.hero{background:var(--sage-dk);padding:3rem 1.3rem 2.5rem;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 10%,rgba(215,189,163,.13) 0%,transparent 60%);pointer-events:none}
-.date-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--tan);color:var(--sage-dk);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.38rem .9rem;border-radius:100px;margin-bottom:1.2rem}
-.date-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--sage-dk);animation:pulse 2s infinite}
-.hero-label{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(215,189,163,.7);font-weight:700;margin-bottom:.8rem}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,7vw,2.9rem);color:var(--cream);line-height:1.15;margin-bottom:.9rem}
-.hero h1 em{color:var(--tan);font-style:italic}
-.hero-sub{font-size:.9rem;color:rgba(245,240,232,.72);line-height:1.85;max-width:460px;margin:0 auto 1.6rem;font-weight:300}
-.hero-meta{display:flex;flex-direction:column;gap:.5rem;align-items:center;margin-bottom:1.8rem}
-.meta-chip{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;color:rgba(245,240,232,.65)}
-.meta-chip svg{opacity:.6;flex-shrink:0}
-.hosts-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1.8rem}
-.host-chip{background:rgba(245,240,232,.08);border:1px solid rgba(245,240,232,.15);border-radius:100px;padding:.35rem .85rem;font-size:.75rem;color:rgba(245,240,232,.8);display:flex;align-items:center;gap:.4rem}
-.host-initials{width:22px;height:22px;border-radius:50%;background:var(--tan);color:var(--sage-dk);font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.cta-row{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+/* Countdown */
+.countdown-bar{background:linear-gradient(135deg,#1a0a2e 0%,#2d1458 40%,#1a2a1a 100%);padding:1.4rem 1.3rem;text-align:center;position:relative;overflow:hidden}
+.countdown-bar::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(180,100,255,.18) 0%,transparent 55%),radial-gradient(ellipse at 75% 50%,rgba(114,123,95,.2) 0%,transparent 55%);pointer-events:none}
+.countdown-label{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.85rem;position:relative}
+.countdown-blocks{display:flex;gap:.6rem;justify-content:center;position:relative}
+.cd-block{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.7rem .9rem;min-width:60px;text-align:center;backdrop-filter:blur(8px);transition:transform .2s,border-color .2s}
+.cd-block:hover{transform:translateY(-2px);border-color:rgba(180,100,255,.4)}
+.cd-num{font-family:'Playfair Display',serif;font-size:2rem;line-height:1;background:linear-gradient(135deg,#e8d5ff 0%,#d7bda3 50%,#b8f0c8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cd-unit{font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.3rem}
+.cd-sep{font-family:'Playfair Display',serif;font-size:1.8rem;color:rgba(255,255,255,.2);align-self:center;padding-bottom:.4rem}
 
-/* What is this */
+/* Flyer */
+.flyer-section{background:#fff;padding:2rem 1.3rem}
+.flyer-img{width:100%;border-radius:16px;display:block;box-shadow:0 8px 32px rgba(0,0,0,.12)}
+
+/* Info strip */
+.info-strip{background:var(--sage-dk);padding:1.4rem 1.3rem}
+.info-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.info-chip{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:rgba(245,240,232,.8)}
+.info-chip svg{opacity:.65;flex-shrink:0}
+.info-chip strong{color:var(--tan)}
+
+/* What is */
 .what-section{padding:2.2rem 1.3rem;background:#fff}
 .what-grid{display:grid;gap:1rem;margin-top:1.3rem}
 .what-card{background:var(--cream);border:1px solid var(--bdr);border-radius:14px;padding:1.1rem 1.2rem;display:flex;gap:.85rem;align-items:flex-start}
@@ -53,25 +58,12 @@ nav{position:sticky;top:0;z-index:100;background:var(--sage-dk);padding:.9rem 1.
 .for-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
 .for-list li{font-size:.86rem;color:var(--sage-dk);display:flex;align-items:flex-start;gap:.6rem;line-height:1.55}
 .for-list li::before{content:'✓';color:var(--tan-dk);font-weight:700;font-size:.8rem;margin-top:.1rem;flex-shrink:0}
-.not-for{margin-top:1.1rem;padding:1rem 1.1rem;background:#fff;border-radius:12px;border-left:3px solid var(--tan)}
-.not-for p{font-size:.8rem;color:var(--mut);line-height:1.65;font-weight:300}
-.not-for strong{color:var(--sage-dk);font-weight:600}
-
-/* Hosts */
-.hosts-section{padding:2.2rem 1.3rem;background:#fff}
-.host-cards{display:flex;flex-direction:column;gap:1rem;margin-top:1.2rem}
-.host-card{background:var(--cream);border:1px solid var(--bdr);border-radius:16px;padding:1.3rem;display:flex;gap:1rem;align-items:flex-start}
-.host-avatar{width:48px;height:48px;border-radius:50%;background:var(--sage-dk);color:var(--tan);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;flex-shrink:0;border:2px solid var(--tan)}
-.host-name{font-size:.92rem;font-weight:600;color:var(--sage-dk);margin-bottom:.15rem}
-.host-handle{font-size:.72rem;color:var(--sage);font-weight:600;letter-spacing:.04em;margin-bottom:.35rem}
-.host-bio{font-size:.8rem;color:var(--mut);line-height:1.65;font-weight:300}
 
 /* Application form */
 .form-section{padding:2.2rem 1.3rem 2.5rem;background:var(--cream)}
 .form-wrap{background:#fff;border:1px solid var(--bdr);border-radius:20px;padding:1.6rem}
 .form-group{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
 .form-group label{font-size:.78rem;font-weight:600;color:var(--sage-dk);letter-spacing:.03em}
-.form-group label span{font-weight:400;color:var(--mut)}
 .form-input{padding:.75rem 1rem;border:1.5px solid var(--bdr);border-radius:10px;font-size:.88rem;font-family:'DM Sans',sans-serif;background:var(--cream);color:#1c1c1a;outline:none;transition:border-color .2s;width:100%}
 .form-input:focus{border-color:var(--sage)}
 .form-input::placeholder{color:rgba(107,101,96,.4)}
@@ -84,17 +76,6 @@ select.form-input{cursor:pointer}
 #audit-success p{font-size:.83rem;color:var(--mut);line-height:1.7}
 #audit-error{display:none;background:#fff0f0;border:1px solid #f5c6c6;border-radius:10px;padding:.85rem 1rem;font-size:.82rem;color:#b94a4a;margin-top:.8rem}
 
-/* Countdown */
-.countdown-bar{background:linear-gradient(135deg,#1a0a2e 0%,#2d1458 40%,#1a2a1a 100%);padding:1.4rem 1.3rem;text-align:center;position:relative;overflow:hidden}
-.countdown-bar::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(180,100,255,.18) 0%,transparent 55%),radial-gradient(ellipse at 75% 50%,rgba(114,123,95,.2) 0%,transparent 55%);pointer-events:none}
-.countdown-label{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.85rem;position:relative}
-.countdown-blocks{display:flex;gap:.6rem;justify-content:center;position:relative}
-.cd-block{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.7rem .9rem;min-width:60px;text-align:center;backdrop-filter:blur(8px);transition:transform .2s,border-color .2s}
-.cd-block:hover{transform:translateY(-2px);border-color:rgba(180,100,255,.4)}
-.cd-num{font-family:'Playfair Display',serif;font-size:2rem;line-height:1;background:linear-gradient(135deg,#e8d5ff 0%,#d7bda3 50%,#b8f0c8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.cd-unit{font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.3rem}
-.cd-sep{font-family:'Playfair Display',serif;font-size:1.8rem;color:rgba(255,255,255,.2);align-self:center;padding-bottom:.4rem}
-
 /* Footer */
 footer{background:var(--sage-dk);padding:2rem 1.3rem;text-align:center}
 footer p{font-size:.78rem;color:rgba(245,240,232,.5);line-height:1.8}
@@ -103,15 +84,14 @@ footer a{color:var(--tan)}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.08);opacity:1}}
 @media(min-width:600px){
   .what-grid{grid-template-columns:1fr 1fr}
-  .host-cards{display:grid;grid-template-columns:1fr 1fr 1fr}
-  .host-card{flex-direction:column;align-items:center;text-align:center}
+  .flyer-section{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
 }
 </style>
 </head>
 <body>
 
 <!-- Netlify form detector (hidden) -->
-<form name="live-systems-audit" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<form name="behind-the-business" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="business-name">
   <input name="contact-name">
   <input name="email">
@@ -136,7 +116,7 @@ footer a{color:var(--tan)}
 
 <!-- Countdown -->
 <div class="countdown-bar">
-  <div class="countdown-label">✦ &nbsp; January 28, 2027 · Chroma &nbsp; ✦</div>
+  <div class="countdown-label">✦ &nbsp; January 28, 2027 · 6PM–9PM · Chroma, Detroit &nbsp; ✦</div>
   <div class="countdown-blocks">
     <div class="cd-block"><div class="cd-num" id="cd-days">--</div><div class="cd-unit">Days</div></div>
     <div class="cd-sep">:</div>
@@ -148,82 +128,74 @@ footer a{color:var(--tan)}
   </div>
 </div>
 
-<!-- Photo banner -->
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;height:180px;overflow:hidden">
-  <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&q=80&fit=crop&crop=center" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center">
-  <img src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=500&q=80&fit=crop&crop=center" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center">
-  <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&q=80&fit=crop&crop=center" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center">
+<!-- Flyers -->
+<div class="flyer-section">
+  <img src="/btb-flyer-portrait.jpg" alt="Behind the Business: Live Systems Teardown flyer" class="flyer-img">
+  <img src="/btb-flyer-landscape.jpg" alt="Behind the Business: Live Systems Teardown banner" class="flyer-img">
 </div>
 
-<!-- Hero -->
-<section class="hero">
-  <div class="date-badge">January 28, 2027</div>
-  <div class="hero-label">A Live Collab Workshop · The Creative Union</div>
-  <h1>Live Systems<br><em>Breakdown Audit</em></h1>
-  <p class="hero-sub">Your business is running — but is your digital infrastructure actually working for you? In this live, hands-on session we audit your systems, identify the gaps, and walk away with a real plan.</p>
-  <div class="hero-meta">
-    <div class="meta-chip">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      Wednesday, January 28, 2027
+<!-- Info strip -->
+<div class="info-strip">
+  <div class="info-row">
+    <div class="info-chip">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <strong>Thu, Jan 28</strong>
     </div>
-    <div class="meta-chip">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      Chroma
+    <div class="info-chip">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <strong>6PM – 9PM</strong>
+    </div>
+    <div class="info-chip">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <strong>Chroma · 2937 E Grand Blvd, Detroit</strong>
+    </div>
+    <div class="info-chip">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+      <strong>Free Admission · Registration Required</strong>
     </div>
   </div>
-  <div class="hosts-row">
-    <div class="host-chip"><div class="host-initials">BC</div> Breona Clawson</div>
-    <div class="host-chip"><div class="host-initials">QM</div> Que Morgan</div>
-    <div class="host-chip"><div class="host-initials">KM</div> Kiana Mongromy</div>
-    <div class="host-chip" style="background:rgba(215,189,163,.12);border-color:rgba(215,189,163,.2)">✦ The Creative Union</div>
-  </div>
-  <div class="cta-row">
-    <a href="#apply" class="bp">Apply for a Spot &rarr;</a>
-  </div>
-</section>
+</div>
 
-<!-- What is the audit -->
+<!-- What is this -->
 <section class="what-section">
-  <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80&fit=crop&crop=center" alt="Workshop" style="width:100%;height:200px;object-fit:cover;border-radius:14px;margin-bottom:1.4rem;display:block">
   <div class="eyebrow">What Is This</div>
-  <h2 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--sage-dk);line-height:1.3;margin-bottom:.5rem">A live teardown of how your business actually runs online.</h2>
-  <p style="font-size:.87rem;color:var(--mut);line-height:1.8;font-weight:300">Most business owners don't know what's broken until something falls apart. This session fixes that — before it costs you clients, time, or money.</p>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--sage-dk);line-height:1.3;margin-bottom:.5rem">Your business is working. But is it working <em>for you?</em></h2>
+  <p style="font-size:.87rem;color:var(--mut);line-height:1.8;font-weight:300;margin-bottom:1.2rem">Two founders. Two real business processes. One expert panel breaking down what's costing them time, money, and energy. Watch real businesses get a live systems makeover and walk away with practical solutions you can apply to your own.</p>
   <div class="what-grid">
     <div class="what-card">
       <div class="what-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--tan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--tan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
       </div>
       <div>
-        <div class="what-title">Systems Audit</div>
-        <div class="what-desc">We look at your digital tools, platforms, and workflows side by side. What's connected, what's duplicated, and what's missing entirely.</div>
+        <div class="what-title">Live Business Breakdowns</div>
+        <div class="what-desc">Real businesses, real systems — pulled apart live on stage so you can see exactly what's working and what isn't.</div>
       </div>
     </div>
     <div class="what-card">
       <div class="what-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--tan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--tan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       </div>
       <div>
-        <div class="what-title">Live Breakdown</div>
-        <div class="what-desc">Not a lecture — a live working session. We pull up your actual systems and walk through them together in real time.</div>
+        <div class="what-title">Expert Panel Insights</div>
+        <div class="what-desc">A panel of experts sharing what they'd fix, how they'd fix it, and what tools they'd use — no fluff, no upsells.</div>
       </div>
     </div>
     <div class="what-card">
       <div class="what-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--tan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--tan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
       </div>
       <div>
-        <div class="what-title">Gap Identification</div>
-        <div class="what-desc">We identify where leads are slipping, where your brand is inconsistent, and where manual work is slowing you down.</div>
+        <div class="what-title">Smarter Business Systems</div>
+        <div class="what-desc">Leave with practical, actionable solutions you can apply to your own business the very next day.</div>
       </div>
     </div>
     <div class="what-card">
       <div class="what-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--tan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--tan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
       <div>
-        <div class="what-title">Action Plan</div>
-        <div class="what-desc">You leave with a clear, prioritized list of what to fix, what to build, and what to let go — no fluff, no overwhelm.</div>
+        <div class="what-title">Streamline &amp; Scale</div>
+        <div class="what-desc">Stop running activity and start running a business. This event is built to help you work smarter, not harder.</div>
       </div>
     </div>
   </div>
@@ -231,60 +203,22 @@ footer a{color:var(--tan)}
 
 <!-- Who it's for -->
 <section class="for-section">
-  <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=800&q=80&fit=crop&crop=center" alt="Business owner working" style="width:100%;height:180px;object-fit:cover;border-radius:14px;margin-bottom:1.4rem;display:block">
-  <div class="eyebrow">Who Should Apply</div>
+  <div class="eyebrow">Who Should Register</div>
   <h2 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--sage-dk);line-height:1.3">This is for you if...</h2>
   <ul class="for-list">
-    <li>You have an established business or organization but your digital presence feels scattered or inconsistent</li>
-    <li>You're using 5+ tools but nothing talks to each other</li>
-    <li>You know you need a website, email list, or better systems — but haven't made it happen</li>
-    <li>You're a creative, entrepreneur, nonprofit, or small org ready to get serious about your digital operations</li>
-    <li>You want real, actionable feedback — not just inspiration</li>
-    <li>You can show up in person at Chroma on January 28</li>
+    <li>You have an established business but your systems feel scattered or overwhelming</li>
+    <li>You're spending too much time on tasks that should be automated or delegated</li>
+    <li>You know something is leaking — leads, time, money — but can't pinpoint where</li>
+    <li>You want to watch the process live and walk away knowing what to fix in your own business</li>
+    <li>You can show up in person at Chroma on January 28, 6–9PM</li>
   </ul>
-  <div class="not-for">
-    <p><strong>Not the right fit if:</strong> you're just starting out with no business yet, or you're looking for a done-for-you service (we can talk about that separately — <a href="https://calendar.app.google/KDiZEKwycv1eHcot8" target="_blank" style="color:var(--sage-dk);text-decoration:underline">book a call</a>).</p>
-  </div>
 </section>
 
-<!-- Hosts -->
-<section class="hosts-section">
-  <div class="eyebrow">Your Hosts</div>
-  <h2 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--sage-dk);line-height:1.3;margin-bottom:.3rem">Three perspectives. One mission.</h2>
-  <p style="font-size:.84rem;color:var(--mut);line-height:1.75;font-weight:300;margin-bottom:.2rem">Brought to you by The Creative Union — a collective dedicated to elevating creative and entrepreneurial communities in Metro Detroit.</p>
-  <div class="host-cards">
-    <div class="host-card">
-      <div class="host-avatar">BC</div>
-      <div>
-        <div class="host-name">Breona Clawson</div>
-        <div class="host-handle">Eloquent Digital Solutions</div>
-        <div class="host-bio">Digital operations partner for established business owners. Breona helps businesses build the digital foundation they've been putting off — so they can finally show up consistently and confidently online.</div>
-      </div>
-    </div>
-    <div class="host-card">
-      <div class="host-avatar" style="background:var(--tan);color:var(--sage-dk)">QM</div>
-      <div>
-        <div class="host-name">Que Morgan</div>
-        <div class="host-handle">The Creative Union</div>
-        <div class="host-bio">Co-host and community builder. Que brings a sharp lens for business strategy and helping entrepreneurs see their business from the outside in.</div>
-      </div>
-    </div>
-    <div class="host-card">
-      <div class="host-avatar" style="background:var(--cream-dk);color:var(--sage-dk)">KM</div>
-      <div>
-        <div class="host-name">Kiana Mongromy</div>
-        <div class="host-handle">The Creative Union</div>
-        <div class="host-bio">Co-host and creative strategist. Kiana brings a creative and brand-forward perspective to help businesses align their systems with their story.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Application Form -->
+<!-- Registration Form -->
 <section class="form-section" id="apply">
-  <div class="eyebrow">Apply for a Spot</div>
-  <h2 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--sage-dk);margin-bottom:.4rem;line-height:1.3">Tell us about your business.</h2>
-  <p style="font-size:.84rem;color:var(--mut);line-height:1.75;font-weight:300;margin-bottom:1.4rem">Spots are limited and curated so each business gets real attention. Fill this out honestly — there's no wrong answer. We'll follow up within 48 hours.</p>
+  <div class="eyebrow">Register Your Spot</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--sage-dk);margin-bottom:.4rem;line-height:1.3">Free admission. Registration required.</h2>
+  <p style="font-size:.84rem;color:var(--mut);line-height:1.75;font-weight:300;margin-bottom:1.4rem">Fill out the form below to reserve your spot. We'll send you a confirmation with event details and any prep info before January 28.</p>
 
   <div class="form-wrap">
     <form id="audit-form">
@@ -292,29 +226,29 @@ footer a{color:var(--tan)}
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
         <div class="form-group">
-          <label for="contact-name">Your Name <span>*</span></label>
-          <input class="form-input" type="text" id="contact-name" name="contact-name" placeholder="Breona Clawson" required>
+          <label for="contact-name">Your Name <span style="color:var(--mut);font-weight:400">*</span></label>
+          <input class="form-input" type="text" id="contact-name" name="contact-name" placeholder="First and last name" required>
         </div>
         <div class="form-group">
-          <label for="business-name">Business / Org Name <span>*</span></label>
-          <input class="form-input" type="text" id="business-name" name="business-name" placeholder="Eloquent Digital Solutions" required>
+          <label for="business-name">Business / Org Name <span style="color:var(--mut);font-weight:400">*</span></label>
+          <input class="form-input" type="text" id="business-name" name="business-name" placeholder="Your business name" required>
         </div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
         <div class="form-group">
-          <label for="email">Email Address <span>*</span></label>
+          <label for="email">Email Address <span style="color:var(--mut);font-weight:400">*</span></label>
           <input class="form-input" type="email" id="email" name="email" placeholder="you@yourbusiness.com" required>
         </div>
         <div class="form-group">
-          <label for="phone">Phone Number <span style="font-weight:400;color:var(--mut)">(optional)</span></label>
-          <input class="form-input" type="tel" id="phone" name="phone" placeholder="(248) 555-0000">
+          <label for="phone">Phone Number <span style="color:var(--mut);font-weight:400">(optional)</span></label>
+          <input class="form-input" type="tel" id="phone" name="phone" placeholder="(313) 555-0000">
         </div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
         <div class="form-group">
-          <label for="business-type">Type of Business / Org <span>*</span></label>
+          <label for="business-type">Type of Business <span style="color:var(--mut);font-weight:400">*</span></label>
           <select class="form-input" id="business-type" name="business-type" required>
             <option value="">Select one...</option>
             <option>Creative / Artist</option>
@@ -328,7 +262,7 @@ footer a{color:var(--tan)}
           </select>
         </div>
         <div class="form-group">
-          <label for="years-in-business">How long have you been in business? <span>*</span></label>
+          <label for="years-in-business">Years in Business <span style="color:var(--mut);font-weight:400">*</span></label>
           <select class="form-input" id="years-in-business" name="years-in-business" required>
             <option value="">Select one...</option>
             <option>Less than 1 year</option>
@@ -341,25 +275,9 @@ footer a{color:var(--tan)}
       </div>
 
       <div class="form-group">
-        <label for="what-you-do">What does your business do? <span>*</span></label>
-        <textarea class="form-input" id="what-you-do" name="what-you-do" rows="3" placeholder="Give us a quick overview of what you do, who you serve, and how you make money..." required maxlength="500"></textarea>
-        <div class="char-count"><span id="wyd-count">0</span>/500</div>
-      </div>
-
-      <div class="form-group">
-        <label for="biggest-challenge">What's your biggest digital challenge right now? <span>*</span></label>
-        <textarea class="form-input" id="biggest-challenge" name="biggest-challenge" rows="3" placeholder="Be specific — what's not working, what's falling through the cracks, what keeps getting pushed to the back burner?" required maxlength="500"></textarea>
+        <label for="biggest-challenge">What's the biggest systems challenge in your business right now?</label>
+        <textarea class="form-input" id="biggest-challenge" name="biggest-challenge" rows="3" placeholder="What's taking too much of your time, costing you money, or falling through the cracks?" maxlength="500"></textarea>
         <div class="char-count"><span id="bc-count">0</span>/500</div>
-      </div>
-
-      <div class="form-group">
-        <label for="current-tools">What digital tools are you currently using? <span style="font-weight:400;color:var(--mut)">(website, email, social, CRM, etc.)</span></label>
-        <textarea class="form-input" id="current-tools" name="current-tools" rows="2" placeholder="e.g. Canva, Google Workspace, Instagram, Mailchimp, Square, Wix..."></textarea>
-      </div>
-
-      <div class="form-group">
-        <label for="goal">What's the #1 thing you want to walk away with? <span>*</span></label>
-        <input class="form-input" type="text" id="goal" name="goal" placeholder="e.g. A clear action plan, knowing what to fix first, understanding my options..." required>
       </div>
 
       <div class="form-group">
@@ -378,26 +296,27 @@ footer a{color:var(--tan)}
       </div>
 
       <div class="form-note" style="background:var(--cream-dk);border-radius:10px;padding:.85rem 1rem;margin-bottom:1.1rem">
-        <strong style="color:var(--sage-dk);display:block;margin-bottom:.3rem">What happens after you apply:</strong>
-        You'll receive a confirmation email within 48 hours. If your application is a good fit, we'll send details about the event location, time, and any prep materials. Spots are limited — apply early.
+        <strong style="color:var(--sage-dk);display:block;margin-bottom:.2rem">📍 Event Details</strong>
+        Thu, January 28 · 6PM–9PM · Chroma, 2937 E Grand Blvd, Detroit · Free Admission
       </div>
 
-      <button type="button" onclick="submitAudit()" class="bp" id="audit-submit" style="width:100%;font-size:.9rem;padding:.9rem">Submit My Application &rarr;</button>
+      <button type="button" onclick="submitAudit()" class="bp" id="audit-submit" style="width:100%;font-size:.9rem;padding:.9rem">Reserve My Spot — It's Free &rarr;</button>
       <div id="audit-error"></div>
     </form>
 
     <div id="audit-success">
       <div style="font-size:1.8rem;margin-bottom:.5rem">✦</div>
-      <h3>Application Received!</h3>
-      <p>Thank you for applying for the Live Systems Breakdown Audit. We'll review your application and follow up within 48 hours at the email you provided.<br><br>In the meantime, feel free to <a href="https://calendar.app.google/KDiZEKwycv1eHcot8" target="_blank" style="color:var(--sage-dk);text-decoration:underline">book a free discovery call</a> if you have questions.</p>
+      <h3>You're Registered!</h3>
+      <p>Thanks for registering for <strong>Behind the Business: Live Systems Teardown</strong>. We'll send confirmation details to your email before January 28.<br><br>See you at Chroma! · 2937 E Grand Blvd, Detroit · 6PM–9PM</p>
     </div>
   </div>
 </section>
 
 <!-- Footer -->
 <footer>
-  <p style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);margin-bottom:.4rem">Live Systems Breakdown Audit · Jan 28, 2027</p>
-  <p>Presented by The Creative Union &nbsp;×&nbsp; Eloquent Digital Solutions</p>
+  <p style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);margin-bottom:.4rem">Behind the Business: Live Systems Teardown</p>
+  <p>Thu, Jan 28 · 6PM–9PM · Chroma, 2937 E Grand Blvd, Detroit</p>
+  <p style="margin-top:.4rem">Presented by The Creative Union &amp; Eloquent Digital Solutions</p>
   <p style="margin-top:.7rem">
     <a href="/">Home</a> &nbsp;·&nbsp;
     <a href="/workshops.html">All Events</a> &nbsp;·&nbsp;
@@ -406,15 +325,11 @@ footer a{color:var(--tan)}
 </footer>
 
 <script>
-// Countdown to Jan 28, 2027
 function updateCountdown(){
-  var target=new Date('2027-01-28T09:00:00');
+  var target=new Date('2027-01-28T18:00:00');
   var now=new Date();
   var diff=target-now;
-  if(diff<=0){
-    document.querySelector('.countdown-bar').style.display='none';
-    return;
-  }
+  if(diff<=0){document.querySelector('.countdown-bar').style.display='none';return;}
   var d=Math.floor(diff/86400000);
   var h=Math.floor((diff%86400000)/3600000);
   var m=Math.floor((diff%3600000)/60000);
@@ -427,53 +342,30 @@ function updateCountdown(){
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-// Char counters
-document.getElementById('what-you-do').addEventListener('input',function(){document.getElementById('wyd-count').textContent=this.value.length});
 document.getElementById('biggest-challenge').addEventListener('input',function(){document.getElementById('bc-count').textContent=this.value.length});
 
-// Form submit
 function submitAudit(){
   var btn=document.getElementById('audit-submit');
   var err=document.getElementById('audit-error');
   var suc=document.getElementById('audit-success');
   err.style.display='none';
-
-  var required=['contact-name','business-name','email','business-type','years-in-business','what-you-do','biggest-challenge','goal'];
+  var required=['contact-name','business-name','email','business-type','years-in-business'];
   for(var i=0;i<required.length;i++){
     var el=document.getElementById(required[i]);
-    if(!el.value.trim()){
-      err.style.display='block';
-      err.textContent='Please fill in all required fields before submitting.';
-      el.focus();
-      return;
-    }
+    if(!el.value.trim()){err.style.display='block';err.textContent='Please fill in all required fields.';el.focus();return;}
   }
-
   btn.textContent='Submitting...';btn.disabled=true;
-
   var params=new URLSearchParams();
-  params.append('form-name','live-systems-audit');
-  ['contact-name','business-name','email','phone','business-type','years-in-business','what-you-do','biggest-challenge','current-tools','goal','heard-from'].forEach(function(id){
-    var el=document.getElementById(id)||document.querySelector('[name="'+id+'"]');
+  params.append('form-name','behind-the-business');
+  ['contact-name','business-name','email','phone','business-type','years-in-business','biggest-challenge','heard-from'].forEach(function(id){
+    var el=document.getElementById(id);
     if(el) params.append(id,el.value);
   });
-
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:params.toString()})
   .then(function(r){
-    if(r.ok){
-      document.getElementById('audit-form').style.display='none';
-      suc.style.display='block';
-      suc.scrollIntoView({behavior:'smooth',block:'center'});
-    } else {
-      err.style.display='block';
-      err.textContent='Something went wrong. Please email eloquentdigitalsolutions@gmail.com directly.';
-      btn.textContent='Submit My Application →';btn.disabled=false;
-    }
-  }).catch(function(){
-    err.style.display='block';
-    err.textContent='Something went wrong. Please email eloquentdigitalsolutions@gmail.com directly.';
-    btn.textContent='Submit My Application →';btn.disabled=false;
-  });
+    if(r.ok){document.getElementById('audit-form').style.display='none';suc.style.display='block';suc.scrollIntoView({behavior:'smooth',block:'center'});}
+    else{err.style.display='block';err.textContent='Something went wrong. Please email eloquentdigitalsolutions@gmail.com directly.';btn.textContent='Reserve My Spot — It\'s Free →';btn.disabled=false;}
+  }).catch(function(){err.style.display='block';err.textContent='Something went wrong. Please email eloquentdigitalsolutions@gmail.com directly.';btn.textContent='Reserve My Spot — It\'s Free →';btn.disabled=false;});
 }
 </script>
 </body>
